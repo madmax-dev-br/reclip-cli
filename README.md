@@ -1,52 +1,20 @@
-# ReClip
+# ReClip CLI
 
-A self-hosted, open-source video and audio downloader with a clean web UI. Paste links from YouTube, TikTok, Instagram, Twitter/X, and 1000+ other sites — download as MP4 or MP3.
+A standalone CLI (no server required) and lightweight self-hosted web UI for downloading video (MP4) and audio (MP3) from YouTube, TikTok, Instagram, Twitter/X, and 1000+ other sites — built on [yt-dlp](https://github.com/yt-dlp/yt-dlp) + [ffmpeg](https://ffmpeg.org/).
+
+> Fork of [averygan/reclip](https://github.com/averygan/reclip) adding the zero-server `reclip` CLI.
 
 ![Python](https://img.shields.io/badge/python-3.8+-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-https://github.com/user-attachments/assets/419d3e50-c933-444b-8cab-a9724986ba05
+## CLI Quick Start (No Server Required)
 
-![ReClip MP3 Mode](assets/preview-mp3.png)
-
-## Features
-
-- Download videos from 1000+ supported sites (via [yt-dlp](https://github.com/yt-dlp/yt-dlp))
-- MP4 video or MP3 audio extraction
-- Quality/resolution picker
-- Bulk downloads — paste multiple URLs at once
-- Automatic URL deduplication
-- Clean, responsive UI — no frameworks, no build step
-- Standalone CLI (`reclip`) — download MP4/MP3 directly from the terminal with no server needed
-- Single Python file backend (~150 lines)
-
-## Quick Start
+Only `python3`, `yt-dlp`, and `ffmpeg` are needed — `reclip_cli.py` uses only the Python standard library (no Flask or background server required unless you run `reclip serve`).
 
 ```bash
 brew install yt-dlp ffmpeg    # or apt install ffmpeg && pip install yt-dlp
-git clone https://github.com/averygan/reclip.git
-cd reclip
-./reclip.sh
-```
-
-Open **http://localhost:8899**.
-
-Or with Docker:
-
-```bash
-docker build -t reclip . && docker run -p 8899:8899 reclip
-```
-
-## CLI (No Server Required)
-
-Use ReClip directly from the terminal without running a web server. Only `python3`, `yt-dlp`, and `ffmpeg` are needed (standard library only, no Flask required unless you run `reclip serve`).
-
-### Install the `reclip` command
-
-```bash
-brew install yt-dlp ffmpeg    # or apt install ffmpeg && pip install yt-dlp
-git clone https://github.com/madmax-dev-br/reclip.git
-cd reclip
+git clone https://github.com/madmax-dev-br/reclip-cli.git
+cd reclip-cli
 chmod +x reclip_cli.py
 mkdir -p ~/.local/bin
 ln -sf "$(pwd)/reclip_cli.py" ~/.local/bin/reclip
@@ -89,7 +57,34 @@ reclip update
 reclip serve
 ```
 
-## Usage
+## Features
+
+- **Standalone CLI (`reclip`)** — download MP4/MP3 directly from the terminal with no server needed
+- Download videos from 1000+ supported sites (via [yt-dlp](https://github.com/yt-dlp/yt-dlp))
+- MP4 video or MP3 audio extraction
+- Quality/resolution picker (flag `-q 1080p`, interactive `--pick`, or web UI)
+- Bulk downloads — multiple URLs via args, `--file`, stdin, or web UI with automatic URL deduplication
+- Optional clean, responsive web UI (`reclip serve` or `./reclip.sh`) — no frameworks, no build step
+
+## Optional Web UI
+
+https://github.com/user-attachments/assets/419d3e50-c933-444b-8cab-a9724986ba05
+
+![ReClip MP3 Mode](assets/preview-mp3.png)
+
+```bash
+./reclip.sh      # or: reclip serve
+```
+
+Open **http://localhost:8899**.
+
+Or with Docker:
+
+```bash
+docker build -t reclip . && docker run -p 8899:8899 reclip
+```
+
+### Web UI Usage
 
 1. Paste one or more video URLs into the input box
 2. Choose **MP4** (video) or **MP3** (audio)
